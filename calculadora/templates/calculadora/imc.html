@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora de IMC</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+
+        .calculadora {
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            background-color: #ffffff; 
+        }
+
+        h2 {
+            color: #333333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #calcular {
+            background-color: #ffb6c1; 
+            color: #171515;
+        }
+
+        #limpiar {
+            background-color: #add8e6; 
+            color: #000;
+        }
+
+       
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #ffffff, 0 4px 4px rgba(0,0,0,0.1);
+        }
+
+        p, h3 {
+            margin: 10px 0;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="calculadora">
+        <h2>Calculadora de IMC</h2>
+
+        <form method="POST" id="imcForm">
+            {% csrf_token %}
+
+            <label>Peso (kg):</label>
+            <input type="text" name="peso" id="peso">
+
+            <label>Altura (m):</label>
+            <input type="text" name="altura" id="altura">
+
+            <div>
+                <button type="submit" id="calcular">Calcular IMC</button>
+                <button type="button" id="limpiar">Limpiar</button>
+            </div>
+        </form>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        {% if resultado %}
+            <h3>IMC: {{ resultado|floatformat:2 }}</h3>
+            <h3>Categoría: {{ categoria }}</h3>
+        {% endif %}
+    </div>
+
+    <script>
+        
+        document.getElementById('limpiar').addEventListener('click', function() {
+            
+            document.getElementById('peso').value = '';
+            document.getElementById('altura').value = '';
+
+           
+            const resultados = document.querySelectorAll('h3');
+            resultados.forEach(function(res) {
+                res.textContent = '';
+            });
+
+            const errores = document.querySelectorAll('p');
+            errores.forEach(function(err) {
+                err.textContent = '';
+            });
+        });
+    </script>
+</body>
+</html>
